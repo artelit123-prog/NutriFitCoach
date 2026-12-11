@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NutriFitCoach</RootNamespace>
+    <AssemblyName>NutriFitCoach</AssemblyName>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Підключення до MySQL/MariaDB (XAMPP) -->
+    <PackageReference Include="MySqlConnector" Version="2.*" />
+    <!-- Експорт у Excel -->
+    <PackageReference Include="ClosedXML" Version="0.*" />
+    <!-- Читання App.config у .NET 8 -->
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.*" />
+    <!-- Компонент Chart для WinForms у .NET 8 (у .NET Framework він був вбудований) -->
+    <PackageReference Include="WinForms.DataVisualization" Version="1.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SQL-файл копіюється поруч із .exe, щоб його було легко знайти -->
+    <None Update="Database\NutriFitDB.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
